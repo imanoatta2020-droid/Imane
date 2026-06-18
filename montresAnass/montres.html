@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos Montres - Luxury Watches</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    color:gold;
+}
+nav a{
+    color: white;
+    text-align: center;
+     margin-left:20px;
+}
+.controls{
+    width:90%;
+    margin:30px auto;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.controls input,
+.controls select{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    flex:1;
+}
+
+.products{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding-bottom:50px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.content{
+    padding:20px;
+}
+
+.brand{
+    color:#777;
+    font-size:14px;
+}
+
+.price{
+    color:#c9a000;
+    font-size:24px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#111;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:gold;
+    color:black;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+    .controls{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>⌚ Nos Montres</h1>
+    <p>Découvrez notre collection de montres d'occasion certifiées</p>
+     <nav>
+        <a href="indexmontres.html">Accueil</a>
+        <a href="montres.html">Montres</a>
+        <a href="vendremontres.html">Vendre</a>
+        <a href="contactsmontres.html">Contact</a>
+        <a href="shoppingbasket.html">Panier</a>
+    </nav>
+</header>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Rechercher une montre...">
+
+    <select id="brandFilter">
+        <option value="all">Toutes les marques</option>
+        <option value="Rolex">Rolex</option>
+        <option value="Omega">Omega</option>
+        <option value="Tag Heuer">Tag Heuer</option>
+        <option value="Fossil">Fossil</option>
+        <option value="Citizen">Citizen</option>
+        <option value="Seiko">Seiko</option>
+        <option value="Tissot">Tissot</option>
+    </select>
+
+    <select id="priceSort">
+        <option value="default">Trier par prix</option>
+        <option value="low">Prix croissant</option>
+        <option value="high">Prix décroissant</option>
+    </select>
+</div>
+
+<div class="products" id="products">
+
+    <div class="card" data-brand="Rolex" data-price="4000">
+        <img src="Rolex  .jpg">
+        <div class="content">
+            <div class="brand">Rolex</div>
+            <h3>Submariner</h3>
+            <div class="price">4000 DH</div>
+            <button onclick="addToCart('Rolex Submariner', 4000)">Ajouter au panier</button>
+        </div>
+    </div>
+
+    <div class="card" data-brand="Omega" data-price="2500">
+        <img src="Omega Speedmaster Professional Moonwatch.jpg">
+        <div class="content">
+            <div class="brand">Omega</div>
+            <h3>Speedmaster</h3>
+            <div class="price">2500 Dh</div>
+            <button onclick="addToCart('Omega', 2500)">Ajouter au panier</button>
+        </div>
+    </div>
+
+    <div class="card" data-brand="Tag Heuer" data-price="2000">
+        <img src="Carrera 39mm 100m Automatic Watch WBN2113_BA0639.jpg">
+        <div class="content">
+            <div class="brand">Tag Heuer</div>
+            <h3>Carrera</h3>
+            <div class="price">2000 DH</div>
+            <button onclick="addToCart('Tag Heuer Carrera', 2000)">Ajouter au panier</button>
+        </div>
+    </div>
+
+    <div class="card" data-brand="Breitling" data-price="1000">
+        <img src="Fossil Homme.jpg">
+        <div class="content">
+            <div class="brand">Fossil</div>
+            <h3>Navitimer</h3>
+            <div class="price">1000 DH</div>
+            <button onclick="addToCart('Fossil cuir', 1000)">Ajouter au panier</button>
+        </div>
+    </div>
+    <div class="card" data-brand="Breitling" data-price="1600">
+        <img src="Seiko.jpg">
+        <div class="content">
+            <div class="brand">Seiko</div>
+            <h3>Navitimer</h3>
+            <div class="price">1600 DH</div>
+            <button onclick="addToCart('Seiko', 1600)">Ajouter au panier</button>
+        </div>
+    </div>
+    <div class="card" data-brand="Breitling" data-price="3000">
+        <img src="Tissot.jpg">
+        <div class="content">
+            <div class="brand">Tissot</div>
+            <h3>Navitimer</h3>
+            <div class="price">3000 DH</div>
+            <button onclick="addToCart('Tissot', 3000)">Ajouter au panier</button>
+        </div>
+    </div>
+<div class="card" data-brand="Breitling" data-price="1800">
+        <img src="Citizen.jpg">
+        <div class="content">
+            <div class="brand">Citizen</div>
+            <h3>Navitimer</h3>
+            <div class="price">1800 DH</div>
+           <button onclick="addToCart('Citizen', 1800)">Ajouter au panier</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Luxury Watches - Tous droits réservés
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const brandFilter = document.getElementById("brandFilter");
+const priceSort = document.getElementById("priceSort");
+const products = document.getElementById("products");
+
+function filterProducts() {
+
+    const cards = document.querySelectorAll(".card");
+    const searchValue = search.value.toLowerCase();
+    const brandValue = brandFilter.value;
+
+    cards.forEach(card => {
+
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const brand = card.dataset.brand;
+
+        const matchSearch = title.includes(searchValue);
+        const matchBrand = brandValue === "all" || brand === brandValue;
+
+        card.style.display = (matchSearch && matchBrand)
+            ? "block"
+            : "none";
+    });
+}
+
+search.addEventListener("keyup", filterProducts);
+brandFilter.addEventListener("change", filterProducts);
+
+priceSort.addEventListener("change", () => {
+
+    const cards = [...document.querySelectorAll(".card")];
+
+    cards.sort((a,b) => {
+
+        const priceA = Number(a.dataset.price);
+        const priceB = Number(b.dataset.price);
+
+        if(priceSort.value === "low"){
+            return priceA - priceB;
+        }
+
+        if(priceSort.value === "high"){
+            return priceB - priceA;
+        }
+
+        return 0;
+    });
+
+    cards.forEach(card => products.appendChild(card));
+});
+
+document.querySelectorAll("button").forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        btn.textContent = "✓ Ajouté au panier";
+        btn.style.background = "green";
+
+        setTimeout(() => {
+            btn.textContent = "Acheter";
+            btn.style.background = "#111";
+        }, 2000);
+
+    });
+
+});
+</script>
+<script>
+function addToCart(name, price){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " ajouté au panier !");
+}
+</script>
+</body>
+</html>

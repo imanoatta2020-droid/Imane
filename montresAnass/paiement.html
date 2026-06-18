@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement - Luxury Watch</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    color:gold;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:50px auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#111;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.total{
+    margin:25px 0;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#c9a000;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:gold;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e0b800;
+}
+.confirm-btn{
+    width:100%;
+    padding:15px;
+    background:gold;
+    color:black;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:20px;
+}
+
+.confirm-btn:hover{
+    background:#e0b800;
+    transform:scale(1.02);
+}
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>⌚ Luxury Watch</h1>
+    <p>Paiement sécurisé</p>
+     <nav>
+        <a href="indexmontres.html">Accueil</a>
+        <a href="montres.html">Montres</a>
+        <a href="vendremontres.html">Vendre</a>
+        <a href="contactsmontres.html">Contact</a>
+        <a href="shoppingbasket.html">Panier</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Informations de paiement</h2>
+
+    <form id="paymentForm">
+
+        <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" required>
+        </div>
+
+        <div class="form-group">
+            <label>Adresse de livraison</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mode de paiement</label>
+            <select required>
+                <option value="">Choisir...</option>
+                <option>Carte bancaire</option>
+                <option>Paiement à la livraison</option>
+                <option>Virement bancaire</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Numéro de carte</label>
+            <input type="text" placeholder="1234 5678 9012 3456">
+        </div>
+
+        <div class="form-group">
+            <label>Date d'expiration</label>
+            <input type="month">
+        </div>
+
+        <div class="form-group">
+            <label>CVV</label>
+            <input type="password" maxlength="4">
+        </div>
+
+        <div class="total">
+
+    <p>
+        Sous-total :
+        <strong id="subtotal">0 DH</strong>
+    </p>
+
+    <p>
+        Livraison :
+        <strong id="shipping">0 DH</strong>
+    </p>
+
+    <hr style="margin:15px 0;">
+
+    <p>
+        Total :
+        <strong id="total">0 DH</strong>
+    </p>
+
+</div>
+    </form>
+<button class="confirm-btn" type="submit">
+     Confirmer la commande et payer
+</button>
+</div>
+
+<footer>
+    © 2026 Luxury Watch - Tous droits réservés
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let subtotal = 0;
+
+cart.forEach(item => {
+    subtotal += item.price;
+});
+
+let shipping = subtotal < 1500 ? 40 : 0;
+
+let total = subtotal + shipping;
+document.getElementById("subtotal").textContent =
+    subtotal.toLocaleString('fr-FR') + " DH";
+
+document.getElementById("shipping").textContent =
+    shipping === 0 ? "Gratuite" : shipping + " DH";
+
+document.getElementById("total").textContent =
+    total.toLocaleString('fr-FR') + " DH";
+
+document.getElementById("paymentForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("Paiement confirmé ! Merci pour votre achat.");
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "indexmontres.html";
+});
+ </script>
+ <script>
+document.getElementById("paymentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0){
+        alert("Votre panier est vide !");
+        return;
+    }
+
+    alert("✅ Commande confirmée avec succès ! Merci pour votre achat.");
+
+    // vider le panier
+    localStorage.removeItem("cart");
+
+    // redirection
+    window.location.href = "indexmontres.html";
+});
+</script>
+</body>
+</html>

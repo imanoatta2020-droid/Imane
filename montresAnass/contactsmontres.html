@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Luxury Watches</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+header{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    color:gold;
+}
+nav a{
+    color: white;
+    text-align: center;
+     margin-left:20px;
+}
+.contact-container{
+    max-width:1000px;
+    margin:50px auto;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.contact-info{
+    background:#111;
+    color:white;
+    padding:40px;
+}
+
+.contact-info h2{
+    color:gold;
+    margin-bottom:20px;
+}
+
+.contact-info p{
+    margin-bottom:15px;
+    line-height:1.6;
+}
+
+.contact-form{
+    padding:40px;
+}
+
+.contact-form h2{
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+}
+
+.input-group textarea{
+    resize:none;
+    height:150px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#d4a017;
+}
+
+.success{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+    display:none;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>⌚ Luxury Watches</h1>
+    <p>Contactez-nous</p>
+     <nav>
+        <a href="indexmontres.html">Accueil</a>
+        <a href="montres.html">Montres</a>
+        <a href="vendremontres.html">Vendre</a>
+        <a href="contactsmontres.html">Contact</a>
+        <a href="shoppingbasket.html">Panier</a>
+    </nav>
+</header>
+
+<div class="contact-container">
+
+    <div class="contact-info">
+        <h2>Nos coordonnées</h2>
+
+        <p>📍 Adresse : Rabat, Maroc</p>
+
+        <p>📞 Téléphone : +212 6 10 10 10 10</p>
+
+        <p>📧 Email : contact@luxurywatches.com</p>
+
+        <p>
+            Notre équipe est disponible pour répondre à toutes vos
+            questions concernant l'achat ou la vente de montres
+            d'occasion certifiées.
+        </p>
+    </div>
+
+    <div class="contact-form">
+
+        <h2>Envoyer un message</h2>
+
+        <form id="contactForm">
+
+            <div class="input-group">
+                <input type="text" id="name" placeholder="Votre nom" required>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Votre email" required>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="subject" placeholder="Sujet" required>
+            </div>
+
+            <div class="input-group">
+                <textarea id="message" placeholder="Votre message" required></textarea>
+            </div>
+
+            <button type="submit">Envoyer</button>
+
+            <div class="success" id="successMsg">
+                ✅ Votre message a été envoyé avec succès !
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Luxury Watches - Tous droits réservés
+</footer>
+
+<script>
+const form = document.getElementById("contactForm");
+const successMsg = document.getElementById("successMsg");
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if(name === "" || email === "" || subject === "" || message === ""){
+        alert("Veuillez remplir tous les champs.");
+        return;
+    }
+
+    successMsg.style.display = "block";
+
+    form.reset();
+
+    setTimeout(() => {
+        successMsg.style.display = "none";
+    }, 5000);
+
+});
+</script>
+
+</body>
+</html>
